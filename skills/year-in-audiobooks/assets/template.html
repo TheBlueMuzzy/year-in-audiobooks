@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>{{TITLE}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--cobalt:#2438e0;--night:#11123a;--tomato:#ff5a36;--pink:#ffb8d4;--white:#fff;--lane:#8fa3ff;--ink:#11123a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:#fff;font:500 16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1,h2,.big,.n{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(28px,4.8vw,44px)}
+p{margin:0;max-width:62ch}ul,ol{list-style:none;margin:0;padding:0}
+.big{font-size:clamp(84px,21vw,210px);line-height:.95}
+.sm{font-size:14px;line-height:1.45;opacity:.86}
+#deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+#deck>section{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:clamp(18px,3.4vw,44px) max(5vw,16px)}
+.in{max-width:1120px;min-height:100%;margin:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.2vw,26px)}
+.co{background:var(--cobalt)}.ni{background:var(--night)}.to{background:var(--tomato);color:var(--ink)}.pi{background:var(--pink);color:var(--ink)}
+.to .sm,.pi .sm{opacity:1}
+button{font:600 15px "Instrument Sans",system-ui,sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.key i{display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px}
+.g-a{background:var(--tomato)}.g-b{background:var(--pink)}.g-o{background:var(--lane)}.g-c{background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#ticks{display:flex;gap:4px;padding:6px max(5vw,16px) 0;background:var(--night)}#ticks button{flex:1;height:24px;padding:0}#ticks button::before{content:"";display:block;height:4px;background:#fff;opacity:.28}#ticks button.on::before{opacity:1}
+#shelf{display:flex;flex-wrap:wrap;--k:2.35px}
+#shelf li{flex:var(--h) 1 calc(var(--h)*var(--k));max-width:calc(var(--h)*var(--k)*1.35 + 8px);min-width:21px;height:158px;display:flex;align-items:flex-end;border-bottom:9px solid #0c1260;padding:0 1px;margin-top:10px}
+#shelf b{width:100%;height:var(--t);display:grid;place-items:center;overflow:hidden;font:600 13px/1.1 "Instrument Sans",sans-serif;color:var(--ink);background-image:linear-gradient(90deg,#ffffff59,#fff0 14% 78%,#11123a40),linear-gradient(#11123a00 9%,#11123a 9% 11%,#11123a00 11% 89%,#11123a 89% 91%,#11123a00 91%)}
+#shelf span{writing-mode:vertical-rl;white-space:nowrap;padding-block:4px}
+@media(max-width:600px){#shelf{--k:1.85px}#shelf li{height:146px;margin-top:6px}}
+.two{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.two .n{font-size:clamp(24px,4.6vw,46px)}@media(max-width:560px){.two{grid-template-columns:1fr;gap:12px}}
+#cal{display:grid;gap:3px}#cal div{display:grid;grid-template-columns:38px repeat(31,minmax(0,1fr));gap:2px;align-items:center;font-size:13px}#cal i{height:clamp(14px,2.6vw,25px);background:#2a2c66}#cal i.x{background:none}#cal i.a{background:var(--tomato)}#cal i.s{background:var(--pink)}#cal i.u{background:none;box-shadow:inset 0 0 0 2px #fff}#cal i.f{background:none;box-shadow:inset 0 0 0 1px #2a2c66}
+.bars{display:grid;gap:10px}.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}.bars small{font-size:14px;opacity:.86}.bars u{grid-column:1/-1;height:14px;text-decoration:none;border-radius:0 4px 4px 0}.bars strong{font-size:18px}
+#gantt{position:relative;display:grid;gap:14px;padding-top:26px}#gantt .m{position:absolute;top:0;bottom:0;border-left:1px solid #3a3d80;padding-left:4px;font-size:13px;pointer-events:none}#gantt .lane{position:relative}#gantt .lane p{font-size:14px;font-weight:600;background:var(--night);width:max-content;max-width:100%;padding-right:8px;position:relative}#gantt .r{position:relative;height:26px;margin-top:4px}#gantt button{position:absolute;top:0;height:24px;padding:0;border-radius:4px;border:1px solid var(--night)}
+#clock{display:flex;align-items:flex-end;gap:2px;height:clamp(170px,34vh,300px);border-bottom:2px solid var(--ink)}#clock button{flex:1;height:100%;padding:0;display:flex;align-items:flex-end}#clock i{width:100%;background:var(--ink);border-radius:4px 4px 0 0}#clock i.h{background:var(--cobalt)}.ax{display:flex;justify-content:space-between;font-size:14px}
+#pace{display:grid;gap:7px}#pace li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.4em;gap:2px 12px;align-items:center;font-size:15px}#pace u{display:block;height:14px;border-radius:0 4px 4px 0}#pace small{font-size:14px;white-space:nowrap}#pace li>small{order:3}#pace div{order:2}#pace .hd{font-size:13px;opacity:.86}
+@media(max-width:640px){#pace li{grid-template-columns:minmax(0,1fr) auto}#pace li>small{order:0}#pace div{grid-column:1/-1}#pace .hd{display:none}}
+#aw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}#aw li{padding:12px 0;border-top:2px solid var(--ink)}#aw b{display:block;font:400 clamp(18px,2.6vw,24px)/1.15 "Dela Gothic One","Arial Black",sans-serif}#aw span{font-size:15px;display:block}@media(max-width:560px){#aw{grid-template-columns:1fr}}
+#sheet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 44px;align-items:center}#sheet svg{width:100%;max-height:44vh}#st{display:grid;gap:11px}#st li{display:grid;grid-template-columns:1fr auto;font-weight:600}#st span{grid-column:1/-1;height:10px;background:#11123a26}#st u{display:block;height:100%;background:var(--ink)}#st small{grid-column:1/-1;font-size:14px;font-weight:500}@media(max-width:640px){#sheet{grid-template-columns:1fr}#sheet svg{max-height:170px}}
+#bus svg{width:100%;height:auto;display:block}#bus .n{font-size:clamp(34px,7vw,64px)}#rt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}#rt li{border-top:3px solid var(--ink);padding-top:9px;font-size:15.5px}#rt b{display:block;font-size:17px}@media(max-width:600px){#rt{grid-template-columns:1fr;gap:10px}}
+#perf{display:flex;flex-wrap:wrap;gap:8px}#perf li{background:var(--pink);color:var(--ink);padding:5px 11px;font-size:15px;font-weight:600}#stars{display:grid;gap:9px}#stars li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:2px 12px;align-items:center}#stars b{font-size:16px}#stars div{display:flex;align-items:center;gap:8px;font-size:15px}#stars u{height:16px;border-radius:0 4px 4px 0;background:var(--pink)}#stars small{grid-column:2;font-size:14.5px;line-height:1.45}
+#pat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px}#pat h3{font:400 clamp(18px,2.5vw,23px)/1.2 "Dela Gothic One","Arial Black",sans-serif;margin:0 0 6px;color:var(--pink)}#pat p{font-size:15.5px}@media(max-width:600px){#pat{grid-template-columns:1fr}}
+#un{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px}#un li{border-top:2px solid #ffffff59;padding-top:9px}#un b{font-size:18px}#un div{display:flex;gap:4px;margin:7px 0}#un i{flex:1;height:14px;max-width:44px;box-shadow:inset 0 0 0 2px #fff}#un i.d{background:#fff}#un i.g{background:var(--tomato);box-shadow:inset 0 0 0 2px #fff}#un span{font-size:15px}@media(max-width:600px){#un{grid-template-columns:1fr;gap:12px}}
+#rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px}#rec li{border-top:3px solid var(--ink);padding-top:10px}#rec b{display:block;font:400 clamp(18px,2.4vw,22px)/1.2 "Dela Gothic One","Arial Black",sans-serif}#rec em{font-style:normal;font-weight:700;font-size:14px;display:block;margin:2px 0 4px}#rec p{font-size:15.5px}@media(max-width:600px){#rec{grid-template-columns:1fr}}
+#end dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0}#end dt{font-size:14px;font-weight:600}#end dd{margin:0;font:400 clamp(24px,4.4vw,44px)/1.1 "Dela Gothic One","Arial Black",sans-serif}#end details{font-size:14px;border-top:2px solid var(--ink);padding-top:10px}#end summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}#end li{margin:0 0 6px;max-width:75ch}@media(max-width:600px){#end dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px max(5vw,16px);background:var(--night)}#bar button{min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:22px}#bar button:disabled{opacity:.3;cursor:default}#tip{position:fixed;z-index:9;background:#fff;color:var(--ink);padding:7px 11px;font-size:14px;max-width:250px;pointer-events:none;border-radius:4px;box-shadow:0 0 0 2px var(--ink)}
+</style></head><body>
+<nav id="ticks" aria-label="Cards"></nav>
+<main id="deck" tabindex="0" aria-label="Year in audiobooks, swipe sideways"></main>
+<footer id="bar"><button id="prev">Previous</button><span id="pos" aria-live="polite"></span><button id="next">Next</button></footer>
+<div id="tip" hidden></div>
+<script>{
+// Everything on the page comes from this one object. recap.py fills it in.
+const DATA=/*DATA*/null;
+const F=DATA.f,W=DATA.w||{},$=i=>document.getElementById(i),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+D=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)},
+f=s=>D(s).toLocaleDateString('en-US',{month:'long',day:'numeric'}),
+r0=n=>Math.round(n).toLocaleString('en-US'),h1=n=>(+n).toFixed(1),pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`,
+hl=(c,d)=>esc(W.headlines?.[c]||d),note=(c,d)=>{const t=W.notes?.[c]??d;return t?`<p>${esc(t)}</p>`:''},
+G=Object.fromEntries(F.groups.map(g=>[g.key,g.name])),many=F.groups.length>0,
+tip=b=>`${b.title}: ${h1(b.hours)} h`+(b.days?`, ${f(b.start)} to ${f(b.finish)}, ${pl(b.days,'day')}`:b.finish?`, finished ${f(b.finish)}`:''),
+key=many?`<div class="key">${F.groups.map(g=>`<span><i class="g-${g.key}"></i>${esc(g.name)}</span>`).join('')}<span><i class="g-o"></i>Everything else</span></div>`:'',
+card=(bg,body,id='')=>`<section class="${bg}"${id?` id="${id}"`:''}><div class="in">${body}</div></section>`;
+const C=[];
+
+// cover
+C.push(card('co',`<h1>${hl('cover',(W.name||'You')+` finished ${pl(F.count,'audiobook')} in ${F.year}`)}</h1>
+<ul id="shelf" aria-label="Books finished, in order. Wider spine means longer book.">${F.finished.map((b,i)=>`<li style="--h:${Math.max(b.hours,4)}"><b class="g-${b.group}" style="--t:${[97,91,100,94][i*7%4]}%" data-t="${esc(tip(b))}"><span>${esc(b.short)}</span></b></li>`).join('')}<li aria-hidden="true" style="flex:999 1 0px;max-width:none;min-width:0"></li></ul>
+${key}<p class="sm">Wider spine, longer book. In finishing order.</p>`));
+
+// hours
+{const t=[],p=F.previous;
+if(p){const d=F.count-p.count;t.push([d?`${d>0?'+':'-'}${pl(Math.abs(d),'book')}`:'Same count',`against ${F.year-1}, when you finished ${p.count} in ${r0(p.hours)} hours.`])}
+t.push([`${h1(F.average)} h`,'average book.']);
+if(F.spend)t.push([`$${F.spend.per_hour.toFixed(2)}`,`per hour heard, from $${r0(F.spend.total)} of audiobooks.`]);
+if(t.length<3)t.push([`${h1(F.nonstop_days)} days`,'if you played it all back to back.']);
+C.push(card('to',`<div><div class="big">${r0(F.hours)}</div><h2>${hl('hours','hours of story, start to finish')}</h2></div>${note('hours','')}
+<div class="two">${t.map(x=>`<div><div class="n">${x[0]}</div><p class="sm">${x[1]}</p></div>`).join('')}</div>
+<p class="sm">Hours are full runtimes of finished books at 1x speed.</p>`))}
+
+// calendar
+if(F.listening&&F.listening.days>=14){const L=F.listening,on=new Set(L.dates),S=L.streak,end=F.asof;let q='';
+for(let m=1;m<=12;m++){const n=new Date(F.year,m,0).getDate();let r='';
+for(let d=1;d<=31;d++){const k=`${F.year}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;r+=`<i class="${d>n?'x':k>end?'f':on.has(k)?(S.days>2&&k>=S.start&&k<=S.end?'s':'a'):''}"></i>`}
+q+=`<div><span>${new Date(F.year,m-1,1).toLocaleDateString('en-US',{month:'short'})}</span>${r}</div>`}
+C.push(card('ni',`<h2>${hl('calendar',`You listened on ${pl(L.days,'day')}`)}</h2><div id="cal" role="img" aria-label="Calendar of ${L.days} listening days">${q}</div>
+<div class="key"><span><i class="g-a"></i>Listened</span>${S.days>2?`<span><i class="g-b"></i>${S.days}-day streak, ${f(S.start)} to ${f(S.end)}</span>`:''}<span><i style="background:#2a2c66"></i>Nothing logged</span></div>${note('calendar','')}`))}
+
+// narrators
+if(F.narrators.length>1){const N=F.narrators,top=N[0];
+C.push(card('ni',`<h2>${hl('narrators',`${top.name} talked to you for ${r0(top.hours)} hours`)}</h2>${note('narrators',`That is ${top.share}% of your year.`)}
+<ul class="bars" id="voices">${N.map(v=>`<li><span><strong>${esc(v.name)}</strong> <small>${esc(v.what?v.what+(v.books>1?`, ${v.books} books`:''):pl(v.books,'book'))}</small></span><strong>${r0(v.hours)} h</strong><u class="g-${v.group}" style="width:${v.hours/top.hours*100}%"></u></li>`).join('')}</ul>`))}
+
+// timeline
+{const B=F.finished.concat(F.dropped).filter(b=>b.start&&b.finish);
+if(B.length>2){const y0=new Date(F.year,0,1),W1=Math.round((new Date(F.year+1,0,1)-y0)/864e5),x=s=>Math.max(0,Math.round((D(s)-y0)/864e5)/W1*100);let q='';
+for(let m=0;m<12;m+=2)q+=`<span class="m" style="left:${Math.round((new Date(F.year,m,1)-y0)/864e5)/W1*100}%">${new Date(F.year,m,1).toLocaleDateString('en-US',{month:'short'})}</span>`;
+for(const g of['a','b','c','o']){const R=B.filter(b=>b.group===g);if(!R.length)continue;
+const ends=[],h=R.sort((a,b)=>a.start<b.start?-1:1).map(b=>{const l=x(b.start),w=Math.max(.9,x(b.finish)+100/W1-l);let row=ends.findIndex(e=>e<=l+.3);if(row<0)row=ends.length;ends[row]=l+w;
+const t=tip(b)+(F.dropped.includes(b)?', dropped':'');return `<button class="g-${g}" style="left:${l}%;width:${w}%;top:${row*27}px" data-t="${esc(t)}" aria-label="${esc(t)}"></button>`}).join('');
+q+=`<div class="lane"><p>${esc(G[g]||(many?'Everything else':'Your books'))}</p><div class="r" style="height:${ends.length*27}px">${h}</div></div>`}
+const o=F.overlap;
+C.push(card('ni',`<h2>${hl('timeline',o?`You ran two series at once for ${o.days} days`:'Your year, book by book')}</h2><div id="gantt">${q}</div>${note('timeline',o?`${o.series[0]} and ${o.series[1]}, side by side.`:'')}<p class="sm">Tap a bar for the book.</p>`))}}
+
+// clock
+if(F.clock){const H=F.clock,mx=Math.max(...H),p=H.indexOf(mx),l=h=>(h%12||12)+(h<12?' am':' pm');
+C.push(card('pi',`<h2>${hl('clock',`Your listening peaks at ${l(p)}`)}</h2><div><div id="clock" role="group" aria-label="Check-ins by hour">${[...Array(24)].map((_,i)=>{const h=(i+5)%24,t=`${l(h)}: ${pl(H[h],'check-in')}`;return `<button data-t="${t}" aria-label="${t}"><i class="${h===p?'h':''}" style="height:${H[h]/mx*100}%"></i></button>`}).join('')}</div>
+<div class="ax"><span>5 am</span><span>11 am</span><span>5 pm</span><span>11 pm</span><span>4 am</span></div></div>${note('clock','')}<p class="sm">A check-in is a time your app logged you listening. It marks when, not how long.</p>`))}
+
+// pace
+{const P=F.finished.filter(b=>b.pace).sort((a,b)=>b.pace-a.pace).slice(0,12),all=F.finished.filter(b=>b.pace).length;
+if(P.length>2)C.push(card('ni',`<h2>${hl('pace',`${P[0].title} took you ${pl(P[0].days,'day')}`)}</h2><p>Hours of book per calendar day, first listen to last. The closest thing here to "couldn't put it down."</p>
+<ol id="pace"><li class="hd"><span>Book</span><span>Hours of book per day</span><span>Runtime and days</span></li>${P.map(b=>`<li><span>${esc(b.title)}</span><small>${h1(b.hours)} h in ${pl(b.days,'day')}</small><div style="display:flex;align-items:center;gap:7px"><u class="g-${b.group}" style="width:${b.pace/P[0].pace*82}%"></u><small>${h1(b.pace)}</small></div></li>`).join('')}</ol>
+${note('pace','')}<p class="sm">${all>P.length?`The ${P.length} fastest of ${all}. `:''}Books you ran in parallel look slower than they felt.</p>`))}
+
+// awards
+if(W.awards?.length)C.push(card('to',`<h2>${hl('awards',`The ${F.year} awards`)}</h2><ul id="aw">${W.awards.map(a=>`<li><b>${esc(a.book)}</b><span>${esc(a.line)}</span></li>`).join('')}</ul>`));
+
+// class
+if(W.class?.name&&F.stats.length)C.push(card('pi',`<h2>${hl('class',`Your class is ${W.class.name}`)}</h2><div id="sheet"><svg viewBox="0 0 300 260" role="img" aria-label="Two crossed books held like blades">
+<ellipse cx="150" cy="240" rx="110" ry="10" fill="#e88fb4"/>
+<g transform="rotate(38 150 140)"><rect x="118" y="14" width="64" height="176" rx="5" fill="#ff5a36"/><path d="M118 19a5 5 0 0 1 5-5h9v176h-9a5 5 0 0 1-5-5z" fill="#c93a1b"/><rect x="142" y="36" width="28" height="7" fill="#11123a"/><circle cx="156" cy="92" r="17" fill="#11123a"/><circle cx="162" cy="87" r="15" fill="#ff5a36"/><rect x="104" y="190" width="92" height="13" rx="3" fill="#11123a"/><rect x="141" y="203" width="18" height="42" rx="5" fill="#2438e0"/></g>
+<g transform="rotate(-38 150 140)"><rect x="118" y="14" width="64" height="176" rx="5" fill="#2438e0"/><path d="M118 19a5 5 0 0 1 5-5h9v176h-9a5 5 0 0 1-5-5z" fill="#1726a3"/><rect x="142" y="36" width="28" height="7" fill="#ffb8d4"/><path d="M142 106V80h9v-9h10v9h9v26z" fill="#ffb8d4"/><rect x="104" y="190" width="92" height="13" rx="3" fill="#11123a"/><rect x="141" y="203" width="18" height="42" rx="5" fill="#ff5a36"/></g>
+</svg>
+<ul id="st">${F.stats.map(s=>`<li>${esc(s[0])}<b>${s[1]}%</b><span><u style="width:${s[1]}%"></u></span><small>${esc(s[2])}</small></li>`).join('')}</ul></div>${W.class.line?`<p>${esc(W.class.line)}</p>`:''}`));
+
+// struggle bus
+if(F.struggle){const s=F.struggle,n=s.books.length,seat=i=>{const x=70+i*62;return `<rect x="${x}" y="62" width="52" height="46" rx="6" fill="#ffb8d4"/>`+(i<n?`<circle cx="${x+26}" cy="88" r="11" fill="#11123a"/><path d="M${x+10} 108a16 13 0 0 1 32 0z" fill="#11123a"/><path d="M${x+20} 92q6 -5 12 0" fill="none" stroke="#ffb8d4" stroke-width="2"/>`:'')};
+C.push(card('to',`<h2>${hl('struggle',n===1?`You took the Struggle Bus on ${s.books[0]}`:`You took the Struggle Bus ${n} times`)}</h2>
+<svg viewBox="0 0 580 190" role="img" aria-label="A bus with tired passengers, one for each low-rated book you finished">
+<rect y="168" width="580" height="22" fill="#11123a"/><path d="M20 179h60M130 179h60M240 179h60M350 179h60M460 179h60" stroke="#ff5a36" stroke-width="4"/>
+<path d="M40 44a20 20 0 0 1 20-20h470a26 26 0 0 1 26 26v98a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z" fill="#2438e0"/><path d="M40 122h516v26a8 8 0 0 1-8 8H48a8 8 0 0 1-8-8z" fill="#1726a3"/><rect x="40" y="116" width="516" height="6" fill="#fff"/>
+<rect x="190" y="30" width="200" height="24" rx="4" fill="#11123a"/><text x="290" y="47" text-anchor="middle" font-family="Dela Gothic One,Arial Black,sans-serif" font-size="14" fill="#ffb8d4">Struggle Bus</text>
+${[0,1,2,3,4,5,6].map(seat).join('')}<path d="M508 62h40v46h-40z" fill="#fff"/><rect x="546" y="126" width="12" height="12" rx="3" fill="#ffb8d4"/>
+<g fill="#11123a"><circle cx="130" cy="156" r="25"/><circle cx="460" cy="156" r="25"/></g><g fill="#fff"><circle cx="130" cy="156" r="10"/><circle cx="460" cy="156" r="10"/><circle cx="24" cy="146" r="7"/><circle cx="12" cy="134" r="9"/><circle cx="4" cy="118" r="6"/></g></svg>
+<div><div class="n">${pl(r0(s.hours),'hour')}, ${pl(n,'stop')}</div>${note('struggle','You gave it 1 or 2 stars and rode it to the end anyway.')}</div>
+<p>${esc(s.books.join(', '))}</p>${F.loved_hours?`<p class="sm">For balance: ${r0(F.loved_hours)} hours went to books you gave 4 or 5 stars.</p>`:''}`,'bus'))}
+
+// stars
+if(F.ratings&&F.ratings.count>4){const R=F.ratings,s=Object.entries(R.spread).sort((a,b)=>b[0]-a[0]),mx=Math.max(...s.map(x=>x[1]));
+C.push(card('ni',`<h2>${hl('stars',`${R.spread[5]} of your ${R.count} rated books got 5 stars`)}</h2>${R.perfect_series.length?`<p>These series got 5 stars for every book you rated.</p><ul id="perf">${R.perfect_series.slice(0,12).map(p=>`<li>${esc(p[0])}, ${p[1]} for ${p[1]}</li>`).join('')}</ul>`:''}
+<ul id="stars">${s.map(x=>`<li><b>${pl(+x[0],'star')}</b><div><u style="width:${x[1]/mx*86}%"></u>${x[1]}</div></li>`).join('')}</ul>${note('stars','')}`))}
+
+// taste
+if(W.taste?.length)C.push(card('ni',`<h2>${hl('taste','What you like, written as a spec')}</h2><div id="pat">${W.taste.map(t=>`<div><h3>${esc(t.head)}</h3><p>${esc(t.text)}</p></div>`).join('')}</div>${note('taste','')}`));
+
+// quests
+if(W.quests?.length)C.push(card('co',`<h2>${hl('quests','Quest log: your open series')}</h2><div class="key"><span><i style="background:#fff"></i>Finished</span><span><i style="background:var(--tomato);box-shadow:inset 0 0 0 2px #fff"></i>Started, unfinished</span><span><i style="box-shadow:inset 0 0 0 2px #fff"></i>Not started</span></div>
+<ul id="un">${W.quests.map(q=>`<li><b>${esc(q.series)}</b><div role="img" aria-label="${q.done} of ${q.total} finished">${[...Array(Math.min(+q.total||0,40))].map((_,i)=>`<i class="${i<q.done?'d':i<q.done+q.started?'g':''}"></i>`).join('')}</div><span>${esc(q.note)}</span></li>`).join('')}</ul>${note('quests','')}`));
+
+// picks
+if(W.picks?.length)C.push(card('pi',`<h2>${hl('picks',`${pl(W.picks.length,'pick')} for ${F.year+1}, matched to what you love`)}</h2><ul id="rec">${W.picks.map(p=>`<li><b>${esc(p.title)}</b><em>${esc(p.by)}</em><p>${esc(p.why)}</p></li>`).join('')}</ul>${note('picks','')}`));
+
+// end
+{const s=[['Books finished',F.count],['Hours',r0(F.hours)]];if(F.listening)s.push(['Days listened',F.listening.days],['Best day streak',F.listening.streak.days]);else s.push(['Average book',h1(F.average)+' h'],['Longest book',h1(Math.max(...F.finished.map(b=>b.hours)))+' h']);
+C.push(card('to',`${W.title?`<p>If your year were a book, it would be called</p><h1>${esc(W.title)}</h1>`:`<h1>${hl('end',`That was ${F.year}`)}</h1>`}
+<dl>${s.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>${F.in_progress.length?`<p>Now playing: ${esc(F.in_progress.map(b=>b.title).join(', '))}.</p>`:''}${note('end','')}
+<details><summary>How this was counted</summary><ul><li>A ${F.year} book is one you finished in ${F.year}, whenever you started it. Dropped books are not in the totals.</li><li>Counted through ${f(F.asof)}, ${F.year}.</li>${(W.method||[]).map(m=>`<li>${esc(m)}</li>`).join('')}</ul></details>`,'end'))}
+$('deck').innerHTML=C.join('');
+const deck=$('deck'),S=[...deck.querySelectorAll(':scope>section')];let cur=0;
+$('ticks').innerHTML=S.map((s,i)=>`<button aria-label="Card ${i+1}: ${esc(s.querySelector('h1,h2').textContent)}"></button>`).join('');
+const T=[...$('ticks').children],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:still?'auto':'smooth'})};
+const paint=()=>{cur=Math.round(deck.scrollLeft/deck.clientWidth);T.forEach((t,i)=>t.classList.toggle('on',i<=cur));$('pos').textContent=`${cur+1} of ${S.length}`;$('prev').disabled=!cur;$('next').disabled=cur===S.length-1;$('tip').hidden=true};
+T.forEach((t,i)=>t.onclick=()=>go(i));$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+deck.addEventListener('scroll',paint,{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+let w=deck.clientWidth;const fit=new ResizeObserver(()=>{if(deck.clientWidth!==w){w=deck.clientWidth;deck.scrollTo({left:cur*w,behavior:'auto'})}});fit.observe(deck);
+const tp=$('tip'),show=e=>{const b=e.target.closest?.('[data-t]');if(!b){tp.hidden=true;return}tp.textContent=b.dataset.t;tp.hidden=false;const r=b.getBoundingClientRect(),q=tp.getBoundingClientRect();tp.style.left=Math.max(8,Math.min(innerWidth-q.width-8,r.left+r.width/2-q.width/2))+'px';tp.style.top=(r.top-q.height-6>8?r.top-q.height-6:r.bottom+6)+'px'};
+for(const ev of['pointerover','focusin','click'])document.addEventListener(ev,show);
+paint();
+}</script>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "name": "muzzy-audiobook-tools",
+  "description": "A year-end recap for audiobook listeners.",
+  "owner": { "name": "Muzzy", "email": "MuzzyMade@gmail.com" },
+  "plugins": [
+    {
+      "name": "year-in-audiobooks",
+      "source": "./",
+      "description": "Turns your audiobook history into a swipeable year-end recap, with picks for next year."
+    }
+  ]
+}

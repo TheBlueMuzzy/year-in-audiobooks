@@ -1,0 +1,85 @@
+{
+ "name": "Robin",
+ "title": "Paperwork by Lamplight",
+ "headlines": {
+  "timeline": "You kept Moss and the Lanternwrights going side by side",
+  "picks": "Three invented picks, to show the layout"
+ },
+ "notes": {
+  "clock": "Dishes, then a chapter. The late slot runs into 9 pm.",
+  "struggle": "Two books, 35.6 hours, both finished out of stubbornness.",
+  "picks": "Every title in this sample is made up."
+ },
+ "awards": [
+  {
+   "book": "The Last Lamplighter's Oath",
+   "line": "Final boss. 31.5 hours over 53 days."
+  },
+  {
+   "book": "The Quiet Arithmetic",
+   "line": "Speedrun. The shortest book of the year at 6.2 hours."
+  },
+  {
+   "book": "Eleven Ways to Fold a Map",
+   "line": "Couldn't put it down. 7.1 hours in four days."
+  },
+  {
+   "book": "The Unlit Quarter",
+   "line": "New game plus. Finished in January, replayed in November."
+  }
+ ],
+ "class": {
+  "name": "Lamplit Archivist",
+  "line": "One long fantasy in the main hand, one short comedy in the off hand."
+ },
+ "taste": [
+  {
+   "head": "Core loop: learning a craft",
+   "text": "A lead who gets better at one difficult thing. Every Lanternwrights book got 4 or 5 stars."
+  },
+  {
+   "head": "Tone: dry and kind",
+   "text": "Moss has four books and not one villain worth the name. You gave the three you finished 5 stars each."
+  },
+  {
+   "head": "Hard no",
+   "text": "Parliaments. Hollow Parliament got 1 star and The Tidewater Ledger got dropped."
+  }
+ ],
+ "quests": [
+  {
+   "series": "The Lanternwrights",
+   "done": 4,
+   "started": 0,
+   "total": 4,
+   "note": "Cleared, then restarted from the top."
+  },
+  {
+   "series": "Petty Officer Moss",
+   "done": 3,
+   "started": 1,
+   "total": 5,
+   "note": "Book 4 is on now."
+  }
+ ],
+ "picks": [
+  {
+   "title": "The Locksmith's Apprentice Quits",
+   "by": "Invented author. Invented narrator, 13 h",
+   "why": "A craft story with rules, like The Lanternwrights."
+  },
+  {
+   "title": "Memo to the Kraken",
+   "by": "Invented author. Invented narrator, 8 h",
+   "why": "Office comedy at sea, for the gap after Moss."
+  },
+  {
+   "title": "A Field Guide to Small Towns",
+   "by": "Invented author. Invented narrator, 9 h",
+   "why": "Quiet and odd, close to Signal Hill, Population One."
+  }
+ ],
+ "method": [
+  "This is sample data. Every book, author and narrator is invented."
+ ]
+}

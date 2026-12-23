@@ -1,0 +1,9 @@
+{
+  "name": "year-in-audiobooks",
+  "displayName": "Year in Audiobooks",
+  "version": "0.1.0",
+  "description": "Turns your audiobook history into a swipeable year-end recap: hours, streaks, narrators, pace, awards, the books you rode out on the Struggle Bus, and picks for next year based on your ratings.",
+  "author": { "name": "Muzzy", "email": "MuzzyMade@gmail.com" },
+  "license": "MIT",
+  "keywords": ["audiobooks", "books", "year in review", "audible", "recap"]
+}
